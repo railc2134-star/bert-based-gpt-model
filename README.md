@@ -1,12 +1,66 @@
-# BERT-based GPT Model
+Tiny Transformer Decoder
 
-This is a Python project implementing a BERT-based GPT model using PyTorch and the transformers library. The model is trained on a dataset of greetings and responses, and can be used to generate text based on a given input.
+This project is a simplified Transformer-based language model built from scratch using PyTorch.
 
-The project uses the following technologies:
-- PyTorch
-- transformers library
-- BertTokenizer
+It is designed to learn basic sequence generation using a synthetic greeting dataset.
 
-To run the project, follow these steps:
-1. Install the required libraries: torch, transformers, datasets
-2. Run the bertgpt.py file to train the model or load a pre-trained model
+Overview
+
+The model is a multi-layer Transformer decoder trained to predict token sequences in a next-token prediction setup.
+
+The dataset consists of simple greeting-response pairs formatted as token sequences.
+
+Dataset
+
+The dataset is synthetically generated using common greetings and responses such as:
+- Hello
+- Hi
+- Hey
+- Greetings
+
+Each training sample contains a simple input-output conversational pair.
+
+Preprocessing
+
+- Text is tokenized using bert-base-uncased tokenizer
+- Input sequences are padded to a fixed length of 128 tokens
+- Training uses teacher forcing with shifted sequences
+
+Model Architecture
+
+The model consists of:
+
+- Token embedding layer
+- Learnable positional embeddings
+- Stack of Transformer decoder blocks
+- Multi-head self-attention layers
+- Feedforward neural networks with GELU activation
+- Layer normalization
+- Final linear projection to vocabulary size
+
+Training
+
+The model is trained using cross entropy loss for next-token prediction.
+
+Training uses:
+- Mini-batch gradient descent
+- Adam optimizer
+
+Generation
+
+After training, the model predicts the next token in a sequence by:
+- Encoding input text
+- Running it through the Transformer stack
+- Selecting the highest probability token
+
+Limitations
+
+This model is highly simplified and has important limitations:
+
+- Dataset is synthetic and very small
+- No real-world language complexity
+- No proper sentence structure learning
+- No long-term coherence
+- Greedy decoding only (no sampling strategies)
+
+This project is for educational purposes only and is not a production language model.
